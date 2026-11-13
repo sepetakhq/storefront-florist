@@ -208,6 +208,10 @@ h1, h2, h3, h4 { font-family: var(--fl-display); font-weight: 400; color: var(--
 .fl-footer .fl-wordmark-dot { background: var(--fl-foot-accent); }
 .fl-nav { flex: 1; display: flex; justify-content: center; align-items: center; column-gap: clamp(14px, 2.6vw, 40px); row-gap: 4px; flex-wrap: wrap; }
 .fl-nav a { position: relative; font-size: 12.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--fl-ink); padding: 8px 0; white-space: nowrap; }
+/* The rentals link reads the merchant's heading, up to 80 characters: cut
+   short on one line so it can't wrap the bar. Not in the phone menu, where
+   a long one wraps. */
+.fl-nav a.fl-nav-cap { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
 .fl-nav a:hover, .fl-nav a.active { color: var(--fl-accent); }
 .fl-header-tools { display: flex; align-items: center; gap: 2px; flex: none; margin-left: auto; margin-right: -10px; }
 .fl-icon-btn { position: relative; width: 44px; height: 44px; border-radius: 999px; display: inline-grid; place-items: center; color: var(--fl-primary); flex-shrink: 0; }
@@ -265,6 +269,10 @@ body[data-menu="1"] { overflow: hidden; }
 .fl-stepper button:hover:not(:disabled) { background: var(--fl-hover); }
 .fl-stepper button:disabled { color: var(--fl-muted-2); }
 .fl-stepper output { min-width: 22px; text-align: center; font-weight: 500; font-size: 14px; }
+/* A rental card: the product card's frame, the button under the words. */
+.fl-rent .fl-card-body { flex-direction: column; align-items: stretch; }
+.fl-rent .fl-price { white-space: normal; }
+.fl-rent .fl-btn { padding: 8px 12px; }
 @media (max-width: 479px) {
   .fl-card-body { padding: 10px 10px 12px; gap: 8px; flex-wrap: wrap; }
   .fl-card-name { font-size: 13px; }

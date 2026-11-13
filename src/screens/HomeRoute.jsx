@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 
 import { useConfig } from '@sepetakhq/storefront-kit/config/ConfigProvider';
-import { useHome } from '@sepetakhq/storefront-kit/hooks/queries';
+import { useHome, useRentals } from '@sepetakhq/storefront-kit/hooks/queries';
 import { qk } from '@sepetakhq/storefront-kit/api/queryKeys';
 import { serverNow } from '@sepetakhq/storefront-kit/api/client';
+import { rentalLine } from '@sepetakhq/storefront-kit/shared/format';
 
 import ProductCard from '../components/ProductCard.jsx';
 import { Tile } from '../components/Tile.jsx';
@@ -21,6 +22,7 @@ import {
   headlineParts,
   heroSlides,
   nextSlide,
+  RENTALS_ID,
   sectionText,
   showCountdown,
 } from '../lib/copy.js';
@@ -47,6 +49,7 @@ export default function HomeRoute() {
   return (
     <main>
       <Sections sections={sections} />
+      <Rentals />
     </main>
   );
 }
@@ -474,20 +477,77 @@ function Banner({ banner }) {
   );
 }
 
+/* --- rentals ----------------------------------------------------------- */
+
+/**
+ * The shop's rental items, after the merchant's sections. Each card is a
+ * plain link to the shop's booking page, on another host: no cart, no
+ * price logic. Nothing at all while there is nothing to book.
+ */
+export function Rentals() {
+  const { brand } = useConfig();
+  const items = useRentals().data?.items ?? [];
+  const ref = useRef(null);
+  const { hash } = useLocation();
+  // The header's link can arrive before this section has data; jump once it does.
+  useEffect(() => {
+    if (hash === `#${RENTALS_ID}` && items.length) ref.current?.scrollIntoView();
+  }, [hash, items.length]);
+  if (!items.length) return null;
+
+  const button = sectionText(brand.sections, 'rental_button');
+  return (
+    <section id={RENTALS_ID} ref={ref} className="fl-section" style={{ scrollMarginTop: 90 }}>
+      <Head title={sectionText(brand.sections, 'rentals_title')} />
+      <div className="fl-cards">
+        {items.map((it) => (
+          <article key={it.book_url} className="fl-card fl-rent">
+            <div className="fl-card-media">
+              <Img
+                src={it.image}
+                srcSet={it.image_srcset}
+                sizes={SIZES.card}
+                width={it.image_width}
+                height={it.image_height}
+                alt=""
+                ratio="1/1"
+                radius={0}
+                fallback={<Tile label={it.name} size={26} />}
+              />
+            </div>
+            <div className="fl-card-body">
+              <div className="fl-card-info">
+                <span className="fl-card-name">{it.name}</span>
+                {rentalLine(it) && <span className="fl-price">{rentalLine(it)}</span>}
+              </div>
+              <a href={it.book_url} className="fl-btn fl-btn-outline fl-btn-sm">
+                {button}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /* --- states ------------------------------------------------------------- */
 
 function EmptyHome() {
   return (
-    <main className="fl-wrap" style={{ paddingTop: 60 }}>
-      <EmptyState
-        title="Toko sedang disiapkan"
-        body="Halaman depan belum diisi. Katalognya sudah bisa dilihat."
-        action={
-          <Link to="/katalog" className="fl-btn fl-btn-primary">
-            Lihat katalog
-          </Link>
-        }
-      />
+    <main>
+      <div className="fl-wrap" style={{ paddingTop: 60 }}>
+        <EmptyState
+          title="Toko sedang disiapkan"
+          body="Halaman depan belum diisi. Katalognya sudah bisa dilihat."
+          action={
+            <Link to="/katalog" className="fl-btn fl-btn-primary">
+              Lihat katalog
+            </Link>
+          }
+        />
+      </div>
+      <Rentals />
     </main>
   );
 }

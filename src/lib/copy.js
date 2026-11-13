@@ -278,7 +278,12 @@ export const DEFAULT_LABELS = {
   hero_chip_couriers: 'Kurir terpercaya',
   hero_chip_payment: 'Pembayaran aman',
   countdown_label: 'Berakhir dalam',
+  rentals_title: 'Disewakan',
+  rental_button: 'Pilih tanggal sewa',
 };
+
+/** The home page's rentals section, which the header's rentals link jumps to. */
+export const RENTALS_ID = 'disewakan';
 
 /**
  * One label: the merchant's section_copy text, trimmed, else the template's.

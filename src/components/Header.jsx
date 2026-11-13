@@ -3,11 +3,12 @@ import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-
 
 import { useConfig } from '@sepetakhq/storefront-kit/config/ConfigProvider';
 import { useCart } from '@sepetakhq/storefront-kit/cart/CartProvider';
+import { useRentals } from '@sepetakhq/storefront-kit/hooks/queries';
 
 import { BrandMark } from './BrandMark.jsx';
 import { useDrawer } from './CartDrawer.jsx';
 import Icon from '../ui/Icon.jsx';
-import { footerLinks, sectionText } from '../lib/copy.js';
+import { RENTALS_ID, footerLinks, sectionText } from '../lib/copy.js';
 
 /**
  * The sticky header, as the design draws it: from 900px one row with the
@@ -55,6 +56,17 @@ export default function Header() {
   const menuLinks = footerLinks(brand.nav);
   // The design's pill at the end of the row, in the merchant's "see all" words.
   const shopCta = sectionText(brand.sections, 'grid_see_all');
+  // The home page's rentals section, only while it has something to book.
+  // Closes the menu itself: on the home page only the hash changes.
+  const rentals = useRentals().data?.items?.length > 0;
+  // The heading can be 80 characters; the nav cuts it short (styles.css),
+  // the full words on hover.
+  const rentalsTitle = sectionText(brand.sections, 'rentals_title');
+  const rentalsLink = rentals && (
+    <Link to={`/#${RENTALS_ID}`} onClick={() => setMenu(false)} title={rentalsTitle} className="fl-nav-cap">
+      {rentalsTitle}
+    </Link>
+  );
 
   return (
     <header className="fl-header" ref={headerRef}>
@@ -69,6 +81,7 @@ export default function Header() {
               {n.label}
             </NavLink>
           ))}
+          {rentalsLink}
         </nav>
 
         <div className="fl-header-tools">
@@ -115,6 +128,7 @@ export default function Header() {
               {n.label}
             </NavLink>
           ))}
+          {rentalsLink}
           <Link to="/katalog" className="fl-btn fl-btn-primary">
             {shopCta}
           </Link>
