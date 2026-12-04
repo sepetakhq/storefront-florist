@@ -14,6 +14,8 @@
   --fl-body: #3B4535;
   --fl-muted: #6F7466;
   --fl-muted-2: #8C8F84;
+  /* Muted for small text on the cream page: --fl-muted there is 4.48:1. */
+  --fl-muted-dark: #676C5E;
   --fl-white: #FFFDFB;
   --fl-paper: #FFFFFF;
   --fl-surface: #FCF6F0;
@@ -77,9 +79,10 @@
   --sp-accent: var(--fl-primary);
   --sp-on-accent: var(--fl-white);
   --sp-ink: var(--fl-ink);
-  --sp-muted: var(--fl-muted);
+  --sp-muted: var(--fl-muted-dark);
   --sp-line: var(--fl-line-2);
   --sp-paper: var(--fl-paper);
+  --sp-page: var(--fl-surface);
   --sp-soft: var(--fl-surface);
   --sp-danger: var(--fl-error);
   --sp-radius: 12px;
