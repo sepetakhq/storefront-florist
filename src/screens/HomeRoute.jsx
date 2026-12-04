@@ -493,9 +493,9 @@ function Banner({ banner }) {
 /* --- rentals ----------------------------------------------------------- */
 
 /**
- * The shop's rental items, after the merchant's sections. Each card is a
- * plain link to the shop's booking page, on another host: no cart, no
- * price logic. Nothing at all while there is nothing to book.
+ * The shop's rental items, after the merchant's sections. Each card opens
+ * /sewa, the booking page: no cart, no price logic. Nothing at all while
+ * there is nothing to book.
  */
 export function Rentals() {
   const { brand } = useConfig();
@@ -533,9 +533,9 @@ export function Rentals() {
                 <span className="fl-card-name">{it.name}</span>
                 {rentalLine(it) && <span className="fl-price">{rentalLine(it)}</span>}
               </div>
-              <a href={it.book_url} className="fl-btn fl-btn-outline fl-btn-sm">
+              <BookLink href={it.book_url} className="fl-btn fl-btn-outline fl-btn-sm">
                 {button}
-              </a>
+              </BookLink>
             </div>
           </article>
         ))}
@@ -576,4 +576,9 @@ function HomeSkeleton() {
       </div>
     </main>
   );
+}
+
+/** The server sends `/sewa?p=…`; an absolute address (an older API) leaves the site. */
+function BookLink({ href, ...rest }) {
+  return href?.startsWith('/') ? <Link to={href} {...rest} /> : <a href={href} {...rest} />;
 }

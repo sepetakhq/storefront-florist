@@ -8,7 +8,7 @@ import { useRentals } from '@sepetakhq/storefront-kit/hooks/queries';
 import { BrandMark } from './BrandMark.jsx';
 import { useDrawer } from './CartDrawer.jsx';
 import Icon from '../ui/Icon.jsx';
-import { RENTALS_ID, footerLinks, sectionText } from '../lib/copy.js';
+import { footerLinks, sectionText } from '../lib/copy.js';
 
 /**
  * The sticky header, as the design draws it: from 900px one row with the
@@ -63,7 +63,7 @@ export default function Header() {
   // the full words on hover.
   const rentalsTitle = sectionText(brand.sections, 'rentals_title');
   const rentalsLink = rentals && (
-    <Link to={`/#${RENTALS_ID}`} onClick={() => setMenu(false)} title={rentalsTitle} className="fl-nav-cap">
+    <Link to="/sewa" onClick={() => setMenu(false)} title={rentalsTitle} className="fl-nav-cap">
       {rentalsTitle}
     </Link>
   );

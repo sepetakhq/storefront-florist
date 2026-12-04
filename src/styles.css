@@ -72,6 +72,20 @@
   --fl-max: 1240px;
 }
 
+/* The kit's booking screen on /sewa paints with these. */
+:root {
+  --sp-accent: var(--fl-primary);
+  --sp-on-accent: var(--fl-white);
+  --sp-ink: var(--fl-ink);
+  --sp-muted: var(--fl-muted);
+  --sp-line: var(--fl-line-2);
+  --sp-paper: var(--fl-paper);
+  --sp-soft: var(--fl-surface);
+  --sp-danger: var(--fl-error);
+  --sp-radius: 12px;
+  --sp-z: 20;
+}
+
 html, body {
   margin: 0;
   padding: 0;
